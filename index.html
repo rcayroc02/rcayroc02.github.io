@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Cayro — Portafolio</title>
+<meta name="description" content="Roberto Cayro — Estudiante de Ciencia de la Computación. Proyectos, stack y contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1117;
+    --surface: #131A22;
+    --surface-2: #1B2430;
+    --border: #263140;
+    --border-soft: #1C2530;
+    --text: #E6EDF3;
+    --text-muted: #7D8A99;
+    --text-faint: #4E5A68;
+    --accent: #5FD4C4;
+    --accent-dim: #3A8F84;
+    --accent-2: #E8A33D;
+    --danger: #E56B6B;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --radius: 6px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(95,212,196,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(232,163,61,0.04), transparent 35%);
+  }
+
+  a{ color: var(--accent); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  ::selection{ background: var(--accent); color: #0D1117; }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap{
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand{
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .nav-brand .dot{ color: var(--accent); }
+  .nav-links{
+    display:flex;
+    gap: 22px;
+    list-style:none;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .nav-links a{ color: var(--text-muted); }
+  .nav-links a:hover{ color: var(--accent); text-decoration:none; }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  header.hero{
+    padding: 72px 0 56px;
+  }
+  .status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(95,212,196,0.08);
+    border: 1px solid rgba(95,212,196,0.25);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .status-pill .pulse{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(95,212,196,0.7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(95,212,196,0.5); }
+    70%{ box-shadow: 0 0 0 6px rgba(95,212,196,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(95,212,196,0); }
+  }
+
+  .terminal{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-bar span{
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border);
+  }
+  .terminal-bar .label{
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    width: auto;
+    border-radius: 0;
+    background: none;
+  }
+  .terminal-body{
+    padding: 22px 20px 26px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .terminal-body .line{ margin-bottom: 14px; }
+  .prompt{ color: var(--accent-2); }
+  .cmd{ color: var(--text); }
+  .comment{ color: var(--text-faint); }
+  .out-name{
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 4px 0 6px;
+    letter-spacing: -0.02em;
+    font-family: var(--sans);
+  }
+  .out-role{
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .json{
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    overflow-x: auto;
+  }
+  .json .key{ color: var(--accent); }
+  .json .val{ color: var(--accent-2); }
+  .json .punct{ color: var(--text-faint); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding: 64px 0; border-top: 1px solid var(--border-soft); }
+  .section-tag{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+  }
+  .section-tag::before{ content: "// "; color: var(--accent-dim); }
+  h2{
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- PROJECT CARD ---------- */
+  .project-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .project-head{
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border-soft);
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .project-title{
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .project-desc{
+    color: var(--text-muted);
+    font-size: 14.5px;
+    max-width: 46ch;
+  }
+  .repo-links{
+    display:flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .repo-links a{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: var(--radius);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .repo-links a:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .stack-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .chip{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+
+  .endpoints{
+    padding: 6px 0;
+  }
+  .endpoint-row{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 11px 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .endpoint-row:last-child{ border-bottom: none; }
+  .method{
+    width: 46px;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+  .method.get{ color: var(--accent); }
+  .method.post{ color: var(--accent-2); }
+  .method.put{ color: #7FA8E5; }
+  .method.delete{ color: var(--danger); }
+  .path{ color: var(--text); flex-shrink: 0; }
+  .endpoint-desc{ color: var(--text-faint); font-family: var(--sans); font-size: 13px; }
+
+  .response-block{
+    margin: 20px 24px 24px;
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    overflow-x: auto;
+  }
+  .response-block .tag{
+    display:block;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap: 14px;
+  }
+  .skill-group{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .skill-group h3{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .skill-group ul{ list-style:none; }
+  .skill-group li{
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 3px 0;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-text{
+    color: var(--text-muted);
+    font-size: 15.5px;
+    max-width: 62ch;
+  }
+  .about-text strong{ color: var(--text); font-weight: 600; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    padding: 56px 0 64px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .contact-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    text-align: center;
+  }
+  .contact-card .section-tag{ justify-content:center; display:flex; }
+  .contact-card h2{ margin-bottom: 10px; }
+  .contact-card p{ color: var(--text-muted); margin-bottom: 22px; }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .contact-links a{
+    font-family: var(--mono);
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+  .contact-links a.primary{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0B1410;
+    font-weight: 600;
+  }
+  .contact-links a.primary:hover{ text-decoration:none; opacity: 0.9; }
+  .contact-links a:hover{ border-color: var(--accent); color: var(--accent); text-decoration:none; }
+
+  .foot-note{
+    text-align:center;
+    margin-top: 40px;
+    color: var(--text-faint);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px){
+    header.hero{ padding: 48px 0 40px; }
+    .out-name{ font-size: 24px; }
+    .nav-links{ display:none; }
+    .project-head{ flex-direction: column; }
+    .endpoint-row{ flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-brand">rcayroc02<span class="dot">.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#proyecto">proyecto</a></li>
+      <li><a href="#stack">stack</a></li>
+      <li><a href="#sobre-mi">sobre mí</a></li>
+      <li><a href="#contacto">contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="status-pill"><span class="pulse"></span>disponible para oportunidades</div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span></span><span></span><span></span>
+        <span class="label">roberto@portfolio — zsh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+        <div class="out-name">Roberto Cayro</div>
+        <div class="out-role">Estudiante de Ciencia de la Computación</div>
+
+        <div class="line"><span class="prompt">$</span> <span class="cmd">cat</span> perfil.json</div>
+        <div class="json">
+<span class="punct">{</span><br>
+&nbsp;&nbsp;<span class="key">"estado"</span><span class="punct">:</span> <span class="val">"explorando áreas de CS"</span><span class="punct">,</span><br>
+&nbsp;&nbsp;<span class="key">"construyendo"</span><span class="punct">:</span> <span class="val">"APIs y apps full-stack"</span><span class="punct">,</span><br>
+&nbsp;&nbsp;<span class="key">"stack_actual"</span><span class="punct">:</span> <span class="punct">[</span><span class="val">"C#"</span><span class="punct">,</span> <span class="val">".NET"</span><span class="punct">,</span> <span class="val">"Angular"</span><span class="punct">,</span> <span class="val">"SQL"</span><span class="punct">]</span><span class="punct">,</span><br>
+&nbsp;&nbsp;<span class="key">"github"</span><span class="punct">:</span> <span class="val">"@rcayroc02"</span><br>
+<span class="punct">}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="proyecto">
+  <div class="wrap">
+    <div class="section-tag">proyecto destacado</div>
+    <h2>Lo que he construido</h2>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div>
+          <div class="project-title">Products API</div>
+          <div class="project-desc">API REST full-stack para gestión de productos y categorías, con paginación, filtros y manejo global de errores.</div>
+        </div>
+        <div class="repo-links">
+          <a href="https://github.com/rcayroc02/Product-API" target="_blank" rel="noopener">repo →</a>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <span class="chip">ASP.NET Core 8</span>
+        <span class="chip">Entity Framework Core</span>
+        <span class="chip">SQLite</span>
+        <span class="chip">Swagger / OpenAPI</span>
+        <span class="chip">Angular</span>
+        <span class="chip">TypeScript</span>
+      </div>
+
+      <div class="endpoints">
+        <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/products</span><span class="endpoint-desc">listar con paginación y filtros</span></div>
+        <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">obtener por id</span></div>
+        <div class="endpoint-row"><span class="method post">POST</span><span class="path">/api/products</span><span class="endpoint-desc">crear producto</span></div>
+        <div class="endpoint-row"><span class="method put">PUT</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">editar producto</span></div>
+        <div class="endpoint-row"><span class="method delete">DELETE</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">eliminar producto</span></div>
+        <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/categories</span><span class="endpoint-desc">listar categorías</span></div>
+      </div>
+
+      <div class="response-block">
+        <span class="tag">200 OK</span>
+<span class="punct">{</span><br>
+&nbsp;&nbsp;<span class="key">"success"</span><span class="punct">:</span> <span class="val">true</span><span class="punct">,</span><br>
+&nbsp;&nbsp;<span class="key">"data"</span><span class="punct">:</span> <span class="punct">{</span> <span class="key">"name"</span><span class="punct">:</span> <span class="val">"Laptop HP"</span><span class="punct">,</span> <span class="key">"price"</span><span class="punct">:</span> <span class="val">899.99</span> <span class="punct">}</span>
+<br><span class="punct">}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-tag">herramientas</div>
+    <h2>Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <ul>
+          <li>C# / .NET</li>
+          <li>ASP.NET Core</li>
+          <li>Entity Framework Core</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <ul>
+          <li>Angular</li>
+          <li>TypeScript</li>
+          <li>HTML / CSS</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Datos</h3>
+        <ul>
+          <li>SQL / SQLite</li>
+          <li>Modelado de datos</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Herramientas</h3>
+        <ul>
+          <li>Git / GitHub</li>
+          <li>Swagger / OpenAPI</li>
+          <li>Postman</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="section-tag">sobre mí</div>
+    <h2>Todavía explorando, a propósito</h2>
+    <p class="about-text">
+      Estoy en la etapa de <strong>probar distintas áreas</strong> de la ciencia de la computación antes de especializarme.
+      Mi proyecto más reciente, <strong>Products API</strong>, me sirvió para trabajar el ciclo completo:
+      desde el diseño de la base de datos y la API en .NET hasta el consumo de esos datos en un frontend con Angular.
+      Me interesa seguir construyendo cosas de punta a punta mientras encuentro el área que más me apasiona.
+    </p>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="section-tag">contacto</div>
+      <h2>Hablemos</h2>
+      <p>Abierto a prácticas, colaboraciones o simplemente hablar de código.</p>
+      <div class="contact-links">
+        <a class="primary" href="mailto:tu-email@ejemplo.com">Enviar correo</a>
+        <a href="https://github.com/rcayroc02" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Roberto Cayro — construido con HTML, CSS y ganas de aprender</div>
+  </div>
+</footer>
+
+</body>
+</html>
