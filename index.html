@@ -4,24 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roberto Cayro — Portafolio</title>
-<meta name="description" content="Roberto Cayro — Estudiante de Ciencia de la Computación. Proyectos, stack y contacto.">
+<meta name="description" content="Roberto Cayro — Ciencia de la Computación (UCSP). APIs REST, apps full stack, testing, CI/CD y desarrollo asistido por IA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0D1117;
-    --surface: #131A22;
-    --surface-2: #1B2430;
-    --border: #263140;
-    --border-soft: #1C2530;
-    --text: #E6EDF3;
-    --text-muted: #7D8A99;
-    --text-faint: #4E5A68;
-    --accent: #5FD4C4;
-    --accent-dim: #3A8F84;
-    --accent-2: #E8A33D;
-    --danger: #E56B6B;
+    --bg: #15100C;
+    --surface: #1D1612;
+    --surface-2: #271D17;
+    --border: #3A2C22;
+    --border-soft: #2A201A;
+    --text: #F2E6D8;
+    --text-muted: #A8927E;
+    --text-faint: #6E5A4A;
+    --accent: #E8823A;
+    --accent-dim: #A85E2C;
+    --accent-2: #D9B26F;
+    --danger: #D9604C;
+    --blue: #8FA8B8;
+    --violet: #C49A8A;
+    --sage: #8FAE9B;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --sans: 'Inter', system-ui, sans-serif;
     --radius: 6px;
@@ -43,14 +46,14 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     background-image:
-      radial-gradient(circle at 15% 0%, rgba(95,212,196,0.06), transparent 40%),
-      radial-gradient(circle at 85% 20%, rgba(232,163,61,0.04), transparent 35%);
+      radial-gradient(circle at 15% 0%, rgba(232,130,58,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(217,178,111,0.04), transparent 35%);
   }
 
   a{ color: var(--accent); text-decoration: none; }
   a:hover{ text-decoration: underline; }
 
-  ::selection{ background: var(--accent); color: #0D1117; }
+  ::selection{ background: var(--accent); color: #15100C; }
 
   :focus-visible{
     outline: 2px solid var(--accent);
@@ -69,7 +72,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(13,17,23,0.85);
+    background: rgba(21,16,12,0.85);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-soft);
   }
@@ -106,9 +109,9 @@
     gap: 8px;
     font-family: var(--mono);
     font-size: 12px;
-    color: var(--accent);
-    background: rgba(95,212,196,0.08);
-    border: 1px solid rgba(95,212,196,0.25);
+    color: var(--sage);
+    background: rgba(143,174,155,0.08);
+    border: 1px solid rgba(143,174,155,0.25);
     padding: 5px 10px;
     border-radius: 999px;
     margin-bottom: 24px;
@@ -116,14 +119,14 @@
   .status-pill .pulse{
     width: 6px; height: 6px;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 0 rgba(95,212,196,0.7);
+    background: var(--sage);
+    box-shadow: 0 0 0 0 rgba(143,174,155,0.7);
     animation: pulse 2s infinite;
   }
   @keyframes pulse{
-    0%{ box-shadow: 0 0 0 0 rgba(95,212,196,0.5); }
-    70%{ box-shadow: 0 0 0 6px rgba(95,212,196,0); }
-    100%{ box-shadow: 0 0 0 0 rgba(95,212,196,0); }
+    0%{ box-shadow: 0 0 0 0 rgba(143,174,155,0.5); }
+    70%{ box-shadow: 0 0 0 6px rgba(143,174,155,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(143,174,155,0); }
   }
 
   .terminal{
@@ -162,7 +165,6 @@
   .terminal-body .line{ margin-bottom: 14px; }
   .prompt{ color: var(--accent-2); }
   .cmd{ color: var(--text); }
-  .comment{ color: var(--text-faint); }
   .out-name{
     font-size: 30px;
     font-weight: 700;
@@ -177,18 +179,24 @@
     font-size: 15px;
     margin-bottom: 18px;
   }
-  .json{
+
+  /* code-like blocks */
+  .code{
     background: var(--bg);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius);
     padding: 14px 16px;
+    font-family: var(--mono);
     font-size: 13px;
+    line-height: 1.65;
     color: var(--text-muted);
     overflow-x: auto;
+    white-space: pre;
   }
-  .json .key{ color: var(--accent); }
-  .json .val{ color: var(--accent-2); }
-  .json .punct{ color: var(--text-faint); }
+  .key{ color: var(--accent); }
+  .val{ color: var(--accent-2); }
+  .punct{ color: var(--text-faint); }
+  .ok{ color: var(--sage); }
 
   /* ---------- SECTION HEADERS ---------- */
   section{ padding: 64px 0; border-top: 1px solid var(--border-soft); }
@@ -206,6 +214,7 @@
   }
 
   /* ---------- PROJECT CARD ---------- */
+  .projects{ display:flex; flex-direction:column; gap: 28px; }
   .project-card{
     background: var(--surface);
     border: 1px solid var(--border);
@@ -221,6 +230,12 @@
     gap: 16px;
     flex-wrap: wrap;
   }
+  .project-num{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent-dim);
+    margin-bottom: 4px;
+  }
   .project-title{
     font-size: 19px;
     font-weight: 700;
@@ -229,7 +244,7 @@
   .project-desc{
     color: var(--text-muted);
     font-size: 14.5px;
-    max-width: 46ch;
+    max-width: 50ch;
   }
   .repo-links{
     display:flex;
@@ -245,17 +260,26 @@
     color: var(--text);
     white-space: nowrap;
   }
+  .repo-links a.live{
+    border-color: rgba(143,174,155,0.45);
+    color: var(--sage);
+  }
   .repo-links a:hover{
     border-color: var(--accent);
     color: var(--accent);
     text-decoration: none;
+  }
+  .repo-links a.live:hover{
+    border-color: var(--sage);
+    color: var(--sage);
+    background: rgba(143,174,155,0.08);
   }
 
   .stack-row{
     display:flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 18px 24px;
+    padding: 16px 24px;
     border-bottom: 1px solid var(--border-soft);
   }
   .chip{
@@ -267,45 +291,91 @@
     border-radius: 999px;
   }
 
-  .endpoints{
-    padding: 6px 0;
+  /* metrics */
+  .metrics{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border-soft);
   }
+  .metric{
+    padding: 16px 20px;
+    border-right: 1px solid var(--border-soft);
+  }
+  .metric:last-child{ border-right: none; }
+  .metric .num{
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .metric .lbl{
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+
+  /* highlights */
+  .highlights{
+    list-style: none;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .highlights li{
+    position: relative;
+    padding-left: 18px;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+  .highlights li:last-child{ margin-bottom: 0; }
+  .highlights li::before{
+    content: "›";
+    position: absolute;
+    left: 2px;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  .highlights strong{ color: var(--text); font-weight: 600; }
+
+  /* endpoints */
+  .endpoints{ padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
   .endpoint-row{
     display:flex;
     align-items: baseline;
     gap: 14px;
-    padding: 11px 24px;
+    padding: 9px 24px;
     font-family: var(--mono);
     font-size: 13px;
     border-bottom: 1px solid var(--border-soft);
   }
   .endpoint-row:last-child{ border-bottom: none; }
   .method{
-    width: 46px;
+    width: 52px;
     flex-shrink: 0;
     font-weight: 700;
     font-size: 11.5px;
   }
-  .method.get{ color: var(--accent); }
+  .method.get{ color: var(--sage); }
   .method.post{ color: var(--accent-2); }
-  .method.put{ color: #7FA8E5; }
+  .method.put{ color: var(--blue); }
+  .method.patch{ color: var(--violet); }
   .method.delete{ color: var(--danger); }
   .path{ color: var(--text); flex-shrink: 0; }
   .endpoint-desc{ color: var(--text-faint); font-family: var(--sans); font-size: 13px; }
-
-  .response-block{
-    margin: 20px 24px 24px;
-    background: var(--bg);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    color: var(--text-muted);
-    overflow-x: auto;
+  .lock{
+    margin-left: auto;
+    font-size: 10.5px;
+    color: var(--accent-dim);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
   }
-  .response-block .tag{
+
+  .block-wrap{ padding: 20px 24px 24px; }
+  .block-label{
     display:block;
+    font-family: var(--mono);
     color: var(--text-faint);
     margin-bottom: 8px;
     font-size: 11px;
@@ -313,10 +383,32 @@
     letter-spacing: 0.06em;
   }
 
+  .ai-note{
+    display:flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 0 24px 24px;
+    padding: 12px 14px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .ai-note .tag{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent-2);
+    border: 1px solid rgba(217,178,111,0.35);
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
   /* ---------- SKILLS ---------- */
   .skills-grid{
     display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
     gap: 14px;
   }
   .skill-group{
@@ -328,25 +420,23 @@
   .skill-group h3{
     font-family: var(--mono);
     font-size: 12px;
-    color: var(--accent-dim);
+    color: var(--sage);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
-  .skill-group ul{ list-style:none; }
-  .skill-group li{
+  .skill-group .chips{ display:flex; flex-wrap:wrap; gap: 7px; }
+  .skill-group .chip{ color: var(--text); border-color: rgba(143,174,155,0.22); }
+  #skills .section-tag::before{ color: var(--sage); }
+  .langs{ border-top: 1px solid var(--border-soft); padding-top: 14px; }
+  .langs::before{ content: "● "; color: var(--sage); }
+  .langs{
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 13px;
     color: var(--text-muted);
-    font-size: 14px;
-    padding: 3px 0;
   }
-
-  /* ---------- ABOUT ---------- */
-  .about-text{
-    color: var(--text-muted);
-    font-size: 15.5px;
-    max-width: 62ch;
-  }
-  .about-text strong{ color: var(--text); font-weight: 600; }
+  .langs span{ color: var(--text); }
 
   /* ---------- CONTACT / FOOTER ---------- */
   footer{
@@ -360,9 +450,33 @@
     padding: 32px;
     text-align: center;
   }
+  .contact-card{
+    border-color: rgba(143,174,155,0.25);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(143,174,155,0.10), transparent 60%),
+      var(--surface);
+  }
   .contact-card .section-tag{ justify-content:center; display:flex; }
+  .contact-card .section-tag::before{ color: var(--sage); }
   .contact-card h2{ margin-bottom: 10px; }
   .contact-card p{ color: var(--text-muted); margin-bottom: 22px; }
+  .contact-info{
+    display:inline-flex;
+    flex-direction:column;
+    gap: 8px;
+    margin-bottom: 22px;
+    font-family: var(--mono);
+    font-size: 14.5px;
+    text-align: left;
+  }
+  .contact-row{ display:flex; gap: 14px; align-items: baseline; }
+  .c-key{
+    width: 76px;
+    color: var(--text-faint);
+    font-size: 12.5px;
+  }
+  .c-key::after{ content: " →"; color: var(--sage); }
+  .contact-row a{ color: var(--accent); }
   .contact-links{
     display:flex;
     justify-content:center;
@@ -380,11 +494,12 @@
   .contact-links a.primary{
     background: var(--accent);
     border-color: var(--accent);
-    color: #0B1410;
+    color: #1A0F08;
     font-weight: 600;
   }
   .contact-links a.primary:hover{ text-decoration:none; opacity: 0.9; }
-  .contact-links a:hover{ border-color: var(--accent); color: var(--accent); text-decoration:none; }
+  .contact-links a:not(.primary){ border-color: rgba(143,174,155,0.35); }
+  .contact-links a:not(.primary):hover{ border-color: var(--sage); color: var(--sage); background: rgba(143,174,155,0.08); text-decoration:none; }
 
   .foot-note{
     text-align:center;
@@ -399,7 +514,11 @@
     .out-name{ font-size: 24px; }
     .nav-links{ display:none; }
     .project-head{ flex-direction: column; }
-    .endpoint-row{ flex-wrap: wrap; }
+    .endpoint-row{ flex-wrap: wrap; gap: 8px; }
+    .lock{ margin-left: 0; }
+    .metrics{ grid-template-columns: repeat(2, 1fr); }
+    .metric:nth-child(2){ border-right: none; }
+    .metric:nth-child(-n+2){ border-bottom: 1px solid var(--border-soft); }
   }
 </style>
 </head>
@@ -409,9 +528,8 @@
   <div class="wrap">
     <div class="nav-brand">rcayroc02<span class="dot">.</span>dev</div>
     <ul class="nav-links">
-      <li><a href="#proyecto">proyecto</a></li>
-      <li><a href="#stack">stack</a></li>
-      <li><a href="#sobre-mi">sobre mí</a></li>
+      <li><a href="#proyectos">proyectos</a></li>
+      <li><a href="#skills">skills</a></li>
       <li><a href="#contacto">contacto</a></li>
     </ul>
   </div>
@@ -419,7 +537,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="status-pill"><span class="pulse"></span>disponible para oportunidades</div>
+    <div class="status-pill"><span class="pulse"></span>disponible para oportunidades · Arequipa</div>
     <div class="terminal">
       <div class="terminal-bar">
         <span></span><span></span><span></span>
@@ -428,116 +546,235 @@
       <div class="terminal-body">
         <div class="line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
         <div class="out-name">Roberto Cayro</div>
-        <div class="out-role">Estudiante de Ciencia de la Computación</div>
+        <div class="out-role">Software developer · Ciencia de la Computación (UCSP)</div>
 
         <div class="line"><span class="prompt">$</span> <span class="cmd">cat</span> perfil.json</div>
-        <div class="json">
-<span class="punct">{</span><br>
-&nbsp;&nbsp;<span class="key">"estado"</span><span class="punct">:</span> <span class="val">"explorando áreas de CS"</span><span class="punct">,</span><br>
-&nbsp;&nbsp;<span class="key">"construyendo"</span><span class="punct">:</span> <span class="val">"APIs y apps full-stack"</span><span class="punct">,</span><br>
-&nbsp;&nbsp;<span class="key">"stack_actual"</span><span class="punct">:</span> <span class="punct">[</span><span class="val">"C#"</span><span class="punct">,</span> <span class="val">".NET"</span><span class="punct">,</span> <span class="val">"Angular"</span><span class="punct">,</span> <span class="val">"SQL"</span><span class="punct">]</span><span class="punct">,</span><br>
-&nbsp;&nbsp;<span class="key">"github"</span><span class="punct">:</span> <span class="val">"@rcayroc02"</span><br>
-<span class="punct">}</span>
-        </div>
+<div class="code"><span class="punct">{</span>
+  <span class="key">"construyendo"</span><span class="punct">:</span> <span class="val">"APIs REST y apps full stack"</span><span class="punct">,</span>
+  <span class="key">"enfoque"</span><span class="punct">:</span> <span class="punct">[</span><span class="val">"testing"</span><span class="punct">,</span> <span class="val">"CI/CD"</span><span class="punct">,</span> <span class="val">"desarrollo asistido por IA"</span><span class="punct">]</span><span class="punct">,</span>
+  <span class="key">"stack"</span><span class="punct">:</span> <span class="punct">[</span><span class="val">"Python"</span><span class="punct">,</span> <span class="val">"FastAPI"</span><span class="punct">,</span> <span class="val">"C#"</span><span class="punct">,</span> <span class="val">".NET"</span><span class="punct">,</span> <span class="val">"Angular"</span><span class="punct">,</span> <span class="val">"Flutter"</span><span class="punct">]</span><span class="punct">,</span>
+  <span class="key">"idiomas"</span><span class="punct">:</span> <span class="punct">[</span><span class="val">"ES"</span><span class="punct">,</span> <span class="val">"EN (C1)"</span><span class="punct">,</span> <span class="val">"PT (B1)"</span><span class="punct">]</span><span class="punct">,</span>
+  <span class="key">"github"</span><span class="punct">:</span> <span class="val">"@rcayroc02"</span>
+<span class="punct">}</span></div>
       </div>
     </div>
   </div>
 </header>
 
-<section id="proyecto">
+<section id="proyectos">
   <div class="wrap">
+    <div class="section-tag">proyectos</div>
     <h2>Proyectos</h2>
 
-    <div class="project-card">
-      <div class="project-head">
-        <div>
-          <div class="project-title">Products API</div>
-          <div class="project-desc">API REST full-stack para gestión de productos y categorías, con paginación, filtros y manejo global de errores.</div>
+    <div class="projects">
+
+      <!-- ===== 1. TASK API ===== -->
+      <article class="project-card">
+        <div class="project-head">
+          <div>
+            <div class="project-num">01</div>
+            <div class="project-title">Task API</div>
+            <div class="project-desc">API REST de gestión de tareas con autenticación JWT, aislamiento de datos por usuario, migraciones, tests automatizados y despliegue continuo.</div>
+          </div>
+          <div class="repo-links">
+            <a href="https://github.com/rcayroc02/API-task-manager" target="_blank" rel="noopener">repo →</a>
+            <a class="live" href="https://api-task-manager-rrpl.onrender.com/docs" target="_blank" rel="noopener">demo ↗</a>
+          </div>
         </div>
-        <div class="repo-links">
-          <a href="https://github.com/rcayroc02/Product-API" target="_blank" rel="noopener">repo →</a>
+
+        <div class="stack-row">
+          <span class="chip">Python 3.12+</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">SQLAlchemy 2.0</span>
+          <span class="chip">Alembic</span>
+          <span class="chip">pytest</span>
+          <span class="chip">Docker</span>
+          <span class="chip">GitHub Actions</span>
         </div>
-      </div>
 
-      <div class="stack-row">
-        <span class="chip">ASP.NET Core 8</span>
-        <span class="chip">Entity Framework Core</span>
-        <span class="chip">SQLite</span>
-        <span class="chip">Swagger / OpenAPI</span>
-        <span class="chip">Angular</span>
-        <span class="chip">TypeScript</span>
-      </div>
+        <div class="metrics">
+          <div class="metric"><div class="num">98%</div><div class="lbl">cobertura de tests</div></div>
+          <div class="metric"><div class="num">strict</div><div class="lbl">tipado con mypy</div></div>
+          <div class="metric"><div class="num">3.12 · 3.13</div><div class="lbl">matriz de CI</div></div>
+          <div class="metric"><div class="num">auto</div><div class="lbl">deploy a Render</div></div>
+        </div>
 
-      <div class="endpoints">
-        <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/products</span><span class="endpoint-desc">listar con paginación y filtros</span></div>
-        <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">obtener por id</span></div>
-        <div class="endpoint-row"><span class="method post">POST</span><span class="path">/api/products</span><span class="endpoint-desc">crear producto</span></div>
-        <div class="endpoint-row"><span class="method put">PUT</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">editar producto</span></div>
-        <div class="endpoint-row"><span class="method delete">DELETE</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">eliminar producto</span></div>
-        <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/categories</span><span class="endpoint-desc">listar categorías</span></div>
-      </div>
+        <ul class="highlights">
+          <li><strong>Auth completa:</strong> registro y login con JWT, contraseñas hasheadas con Argon2.</li>
+          <li><strong>Reglas de propiedad:</strong> cada usuario solo ve y modifica sus propias tareas, y los tests lo verifican.</li>
+          <li><strong>Arquitectura en capas:</strong> routers, services y models; las excepciones de dominio se traducen a HTTP en un solo lugar.</li>
+        </ul>
 
-      <div class="response-block">
-        <span class="tag">200 OK</span>
-<span class="punct">{</span><br>
-&nbsp;&nbsp;<span class="key">"success"</span><span class="punct">:</span> <span class="val">true</span><span class="punct">,</span><br>
-&nbsp;&nbsp;<span class="key">"data"</span><span class="punct">:</span> <span class="punct">{</span> <span class="key">"name"</span><span class="punct">:</span> <span class="val">"Laptop HP"</span><span class="punct">,</span> <span class="key">"price"</span><span class="punct">:</span> <span class="val">899.99</span> <span class="punct">}</span>
-<br><span class="punct">}</span>
-      </div>
+        <div class="endpoints">
+          <div class="endpoint-row"><span class="method post">POST</span><span class="path">/auth/register</span><span class="endpoint-desc">crear cuenta</span></div>
+          <div class="endpoint-row"><span class="method post">POST</span><span class="path">/auth/login</span><span class="endpoint-desc">obtener access token</span></div>
+          <div class="endpoint-row"><span class="method get">GET</span><span class="path">/tasks</span><span class="endpoint-desc">listar con paginación, filtro y orden</span><span class="lock">JWT</span></div>
+          <div class="endpoint-row"><span class="method post">POST</span><span class="path">/tasks</span><span class="endpoint-desc">crear tarea</span><span class="lock">JWT</span></div>
+          <div class="endpoint-row"><span class="method patch">PATCH</span><span class="path">/tasks/{id}</span><span class="endpoint-desc">actualización parcial</span><span class="lock">JWT</span></div>
+          <div class="endpoint-row"><span class="method delete">DELETE</span><span class="path">/tasks/{id}</span><span class="endpoint-desc">eliminar tarea</span><span class="lock">JWT</span></div>
+        </div>
+
+        <div class="block-wrap">
+          <span class="block-label">.github/workflows/ci.yml · en cada push y PR</span>
+<div class="code"><span class="ok">✓</span> ruff        lint + format check
+<span class="ok">✓</span> mypy        strict type checking
+<span class="ok">✓</span> alembic     migraciones contra PostgreSQL real
+<span class="ok">✓</span> alembic     check: modelos y migraciones en sync
+<span class="ok">✓</span> pytest      cobertura <span class="val">98%</span> <span class="punct">(gate: 90%)</span>
+<span class="ok">✓</span> docker      build de la imagen
+<span class="ok">→</span> render      auto-deploy desde main</div>
+        </div>
+
+        <div class="ai-note"><span class="tag">IA</span><span>Desarrollado con Claude Code para scaffolding y generación de tests. Cada cambio fue revisado y pasó por los mismos quality gates de CI.</span></div>
+      </article>
+
+      <!-- ===== 2. PRODUCTS ===== -->
+      <article class="project-card">
+        <div class="project-head">
+          <div>
+            <div class="project-num">02</div>
+            <div class="project-title">Products Web App + AI Chatbot</div>
+            <div class="project-desc">App full stack de productos y categorías: API REST en ASP.NET Core consumida por un frontend Angular, con un chatbot que traduce lenguaje natural a filtros de búsqueda.</div>
+          </div>
+          <div class="repo-links">
+            <a href="https://github.com/rcayroc02/Product-API" target="_blank" rel="noopener">repo →</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <span class="chip">C#</span>
+          <span class="chip">ASP.NET Core 8</span>
+          <span class="chip">Entity Framework Core</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">Angular</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">RxJS</span>
+          <span class="chip">Gemini API</span>
+          <span class="chip">Swagger / OpenAPI</span>
+        </div>
+
+        <ul class="highlights">
+          <li><strong>Consumo tipado de REST:</strong> servicios HTTP en Angular con tipos que reflejan los DTOs del backend.</li>
+          <li><strong>Chatbot con LLM:</strong> la API de Gemini interpreta consultas como “laptops de menos de 900” y las convierte en filtros estructurados.</li>
+          <li><strong>Manejo de errores centralizado:</strong> middleware en el backend e interceptors en el frontend.</li>
+        </ul>
+
+        <div class="endpoints">
+          <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/products</span><span class="endpoint-desc">listar con paginación y filtros</span></div>
+          <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">obtener por id</span></div>
+          <div class="endpoint-row"><span class="method post">POST</span><span class="path">/api/products</span><span class="endpoint-desc">crear producto</span></div>
+          <div class="endpoint-row"><span class="method put">PUT</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">editar producto</span></div>
+          <div class="endpoint-row"><span class="method delete">DELETE</span><span class="path">/api/products/{id}</span><span class="endpoint-desc">eliminar producto</span></div>
+          <div class="endpoint-row"><span class="method get">GET</span><span class="path">/api/categories</span><span class="endpoint-desc">listar categorías</span></div>
+        </div>
+
+        <div class="block-wrap">
+          <span class="block-label">200 OK</span>
+<div class="code"><span class="punct">{</span>
+  <span class="key">"success"</span><span class="punct">:</span> <span class="val">true</span><span class="punct">,</span>
+  <span class="key">"data"</span><span class="punct">:</span> <span class="punct">{</span> <span class="key">"name"</span><span class="punct">:</span> <span class="val">"Laptop HP"</span><span class="punct">,</span> <span class="key">"price"</span><span class="punct">:</span> <span class="val">899.99</span> <span class="punct">}</span>
+<span class="punct">}</span></div>
+        </div>
+      </article>
+
+      <!-- ===== 3. ALGOLAB ===== -->
+      <article class="project-card">
+        <div class="project-head">
+          <div>
+            <div class="project-num">03</div>
+            <div class="project-title">algolab</div>
+            <div class="project-desc">Estructuras de datos y algoritmos implementados desde cero en Python totalmente tipado, con trazado paso a paso y un visualizador interactivo.</div>
+          </div>
+          <div class="repo-links">
+            <a href="https://github.com/rcayroc02/Data-Strcutures" target="_blank" rel="noopener">repo →</a>
+            <a class="live" href="https://data-strcutures.streamlit.app/" target="_blank" rel="noopener">demo ↗</a>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <span class="chip">Python 3.12+</span>
+          <span class="chip">pytest</span>
+          <span class="chip">Hypothesis</span>
+          <span class="chip">mypy</span>
+          <span class="chip">Ruff</span>
+          <span class="chip">Streamlit</span>
+          <span class="chip">GitHub Actions</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="num">500+</div><div class="lbl">tests</div></div>
+          <div class="metric"><div class="num">99%</div><div class="lbl">cobertura</div></div>
+          <div class="metric"><div class="num">0</div><div class="lbl">dependencias runtime</div></div>
+          <div class="metric"><div class="num">10+</div><div class="lbl">algoritmos</div></div>
+        </div>
+
+        <ul class="highlights">
+          <li><strong>Construido sobre sus propias piezas:</strong> Stack y Queue usan LinkedList, y Dijkstra usa la PriorityQueue de la librería.</li>
+          <li><strong>Property-based testing:</strong> Hypothesis compara cada algoritmo contra una implementación de referencia.</li>
+          <li><strong>Iterativo donde importa:</strong> el BST y el DFS no usan recursión, así que no chocan con el límite de recursión de Python.</li>
+        </ul>
+
+        <div class="block-wrap">
+          <span class="block-label">bubble_sort_steps([3, 1, 2])</span>
+<div class="code"><span class="key">compare</span>  <span class="val">(3, 1, 2)</span>  Compare 3 and 1
+<span class="key">swap</span>     <span class="val">(1, 3, 2)</span>  Swap them
+<span class="key">compare</span>  <span class="val">(1, 3, 2)</span>  Compare 3 and 2
+<span class="key">swap</span>     <span class="val">(1, 2, 3)</span>  Swap them
+<span class="key">compare</span>  <span class="val">(1, 2, 3)</span>  Compare 1 and 2
+<span class="ok">done</span>     <span class="val">(1, 2, 3)</span>  Sorted</div>
+        </div>
+
+        <div class="ai-note"><span class="tag">IA</span><span>La suite de tests se construyó con Claude Code y se revisó a mano. CI exige cobertura mínima en Python 3.12 y 3.13.</span></div>
+      </article>
+
     </div>
   </div>
 </section>
 
-<section id="stack">
+<section id="skills">
   <div class="wrap">
-    <div class="section-tag">herramientas</div>
-    <h2>Stack</h2>
+    <div class="section-tag">skills</div>
+    <h2>Skills</h2>
     <div class="skills-grid">
       <div class="skill-group">
-        <h3>Backend</h3>
-        <ul>
-          <li>C# / .NET</li>
-          <li>ASP.NET Core</li>
-          <li>Entity Framework Core</li>
-        </ul>
+        <h3>Lenguajes</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">C#</span><span class="chip">TypeScript</span><span class="chip">SQL</span>
+        </div>
       </div>
       <div class="skill-group">
-        <h3>Frontend</h3>
-        <ul>
-          <li>Angular</li>
-          <li>TypeScript</li>
-          <li>HTML / CSS</li>
-        </ul>
+        <h3>Frameworks</h3>
+        <div class="chips">
+          <span class="chip">FastAPI</span><span class="chip">ASP.NET Core</span><span class="chip">Angular</span><span class="chip">Flutter</span>
+        </div>
       </div>
       <div class="skill-group">
-        <h3>Datos</h3>
-        <ul>
-          <li>SQL / SQLite</li>
-          <li>Modelado de datos</li>
-        </ul>
+        <h3>Herramientas & DevOps</h3>
+        <div class="chips">
+          <span class="chip">Git / GitHub</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">PostgreSQL</span><span class="chip">Postman</span><span class="chip">Swagger</span>
+        </div>
       </div>
       <div class="skill-group">
-        <h3>Herramientas</h3>
-        <ul>
-          <li>Git / GitHub</li>
-          <li>Swagger / OpenAPI</li>
-          <li>Postman</li>
-        </ul>
+        <h3>Testing & calidad</h3>
+        <div class="chips">
+          <span class="chip">pytest</span><span class="chip">Hypothesis</span><span class="chip">mypy</span><span class="chip">Ruff</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Desarrollo asistido por IA</h3>
+        <div class="chips">
+          <span class="chip">Claude Code</span><span class="chip">Gemini API</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Conceptos</h3>
+        <div class="chips">
+          <span class="chip">OOP</span><span class="chip">REST APIs</span><span class="chip">Arquitectura en capas</span><span class="chip">CI/CD</span>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="sobre-mi">
-  <div class="wrap">
-    <div class="section-tag">sobre mí</div>
-    <h2>Todavía explorando, a propósito</h2>
-    <p class="about-text">
-      Estoy en la etapa de <strong>probar distintas áreas</strong> de la ciencia de la computación antes de especializarme.
-      Mi proyecto más reciente, <strong>Products API</strong>, me sirvió para trabajar el ciclo completo:
-      desde el diseño de la base de datos y la API en .NET hasta el consumo de esos datos en un frontend con Angular.
-      Me interesa seguir construyendo cosas de punta a punta mientras encuentro el área que más me apasiona.
-    </p>
+    <div class="langs">idiomas → <span>español</span> (nativo) · <span>inglés</span> (C1) · <span>portugués</span> (B1)</div>
   </div>
 </section>
 
@@ -546,13 +783,16 @@
     <div class="contact-card">
       <div class="section-tag">contacto</div>
       <h2>Hablemos</h2>
-      <p>Abierto a prácticas, colaboraciones o simplemente hablar de código.</p>
+      <p>Abierto a programas trainee, prácticas y posiciones junior.</p>
+      <div class="contact-info">
+        <div class="contact-row"><span class="c-key">email</span><a href="mailto:rcayrocuadros@gmail.com">rcayrocuadros@gmail.com</a></div>
+        <div class="contact-row"><span class="c-key">teléfono</span><a href="tel:+51964979565">+51 964 979 565</a></div>
+      </div>
       <div class="contact-links">
-        <a class="primary" href="mailto:tu-email@ejemplo.com">Enviar correo</a>
         <a href="https://github.com/rcayroc02" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="foot-note">© 2026 Roberto Cayro — construido con HTML, CSS y ganas de aprender</div>
+    <div class="foot-note">© 2026 Roberto Cayro · Arequipa, Perú</div>
   </div>
 </footer>
 
